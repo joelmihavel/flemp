@@ -37,6 +37,32 @@ body {
     font-variant-ligatures: contextual;
     -webkit-font-kerning: normal;
     font-kerning: normal;
+    /* Prevent double-tap-to-zoom on mobile while keeping pinch-zoom */
+    touch-action: manipulation;
+}
+
+/* Prevent iOS Safari auto-zoom on input focus (requires >= 16px) */
+@media screen and (max-width: 768px) {
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+}
+
+/* Compact table cells on mobile */
+@media screen and (max-width: 640px) {
+    table th,
+    table td {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    /* Hide middle columns on mobile — show first 2 + last column */
+    table[data-mobile-compact] th:nth-child(n + 3):not(:last-child),
+    table[data-mobile-compact] td:nth-child(n + 3):not(:last-child) {
+        display: none;
+    }
 }
 
 /* Hide the default expand arrow on Safari.  */
